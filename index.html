@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="우리 반 학급 홈페이지 - 글쓰기, 사진 갤러리로 소통하는 공간">
+    <title>우리 반 홈페이지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ====== HEADER ====== -->
+    <header class="main-header">
+        <div class="header-bg-animation"></div>
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">🏫</div>
+                <div>
+                    <h1>우리 반 홈페이지</h1>
+                    <p class="header-subtitle">함께 만들어가는 우리들의 이야기</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="home" id="nav-home">
+                    <span class="nav-icon">🏠</span>
+                    <span>홈</span>
+                </button>
+                <button class="nav-btn" data-tab="board" id="nav-board">
+                    <span class="nav-icon">📝</span>
+                    <span>게시판</span>
+                </button>
+                <button class="nav-btn" data-tab="gallery" id="nav-gallery">
+                    <span class="nav-icon">📷</span>
+                    <span>사진첩</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="main-content">
+
+        <!-- ====== HOME TAB ====== -->
+        <section class="tab-content active" id="tab-home">
+            <div class="hero-section">
+                <div class="hero-card glass-card">
+                    <h2 class="section-title">
+                        <span class="title-emoji">✨</span>
+                        환영합니다!
+                    </h2>
+                    <p class="hero-text">우리 반 학급 홈페이지에 오신 것을 환영합니다.<br>
+                    자유롭게 글을 쓰고, 사진을 올려 소중한 추억을 나눠보세요!</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-number" id="total-posts">0</span>
+                            <span class="stat-label">게시글</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="total-photos">0</span>
+                            <span class="stat-label">사진</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="today-date">-</span>
+                            <span class="stat-label">오늘 날짜</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Posts Preview -->
+            <div class="recent-section">
+                <h3 class="sub-title">
+                    <span class="title-emoji">📌</span>
+                    최근 게시글
+                </h3>
+                <div class="recent-posts" id="recent-posts">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>아직 게시글이 없습니다.<br>첫 번째 글을 작성해보세요!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Photos Preview -->
+            <div class="recent-section">
+                <h3 class="sub-title">
+                    <span class="title-emoji">🖼️</span>
+                    최근 사진
+                </h3>
+                <div class="recent-photos" id="recent-photos">
+                    <div class="empty-state">
+                        <div class="empty-icon">📷</div>
+                        <p>아직 사진이 없습니다.<br>추억을 공유해보세요!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== BOARD TAB ====== -->
+        <section class="tab-content" id="tab-board">
+            <div class="tab-header">
+                <h2 class="section-title">
+                    <span class="title-emoji">📝</span>
+                    게시판
+                </h2>
+                <button class="btn-primary" id="btn-write-post">
+                    <span>✏️</span> 글쓰기
+                </button>
+            </div>
+
+            <!-- Post Write Form -->
+            <div class="write-form glass-card hidden" id="write-form">
+                <h3 class="form-title">새 글 작성</h3>
+                <div class="form-group">
+                    <label for="post-author">작성자</label>
+                    <input type="text" id="post-author" placeholder="이름을 입력하세요" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="post-title">제목</label>
+                    <input type="text" id="post-title" placeholder="제목을 입력하세요" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="post-content">내용</label>
+                    <textarea id="post-content" placeholder="내용을 입력하세요" rows="6"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary" id="btn-cancel-post">취소</button>
+                    <button class="btn-primary" id="btn-submit-post">등록</button>
+                </div>
+            </div>
+
+            <!-- Post List -->
+            <div class="post-list" id="post-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>아직 게시글이 없습니다.<br>첫 번째 글을 작성해보세요!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== GALLERY TAB ====== -->
+        <section class="tab-content" id="tab-gallery">
+            <div class="tab-header">
+                <h2 class="section-title">
+                    <span class="title-emoji">📷</span>
+                    사진첩
+                </h2>
+                <button class="btn-primary" id="btn-upload-photo">
+                    <span>📤</span> 사진 올리기
+                </button>
+            </div>
+
+            <!-- Photo Upload Form -->
+            <div class="write-form glass-card hidden" id="upload-form">
+                <h3 class="form-title">사진 올리기</h3>
+                <div class="form-group">
+                    <label for="photo-author">작성자</label>
+                    <input type="text" id="photo-author" placeholder="이름을 입력하세요" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="photo-caption">설명</label>
+                    <input type="text" id="photo-caption" placeholder="사진 설명을 입력하세요" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="photo-input">사진 선택</label>
+                    <div class="file-upload-area" id="file-upload-area">
+                        <input type="file" id="photo-input" accept="image/*" multiple hidden>
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <span class="upload-icon">📁</span>
+                            <p>클릭하거나 파일을 드래그하세요</p>
+                            <span class="upload-hint">JPG, PNG, GIF (최대 5MB)</span>
+                        </div>
+                        <div class="upload-preview hidden" id="upload-preview"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary" id="btn-cancel-upload">취소</button>
+                    <button class="btn-primary" id="btn-submit-upload">등록</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">🖼️</div>
+                    <p>아직 사진이 없습니다.<br>추억을 공유해보세요!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ====== PHOTO MODAL ====== -->
+    <div class="modal-overlay hidden" id="photo-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <img class="modal-image" id="modal-image" src="" alt="">
+            <div class="modal-info">
+                <p class="modal-caption" id="modal-caption"></p>
+                <p class="modal-meta" id="modal-meta"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== POST DETAIL MODAL ====== -->
+    <div class="modal-overlay hidden" id="post-modal">
+        <div class="modal-content post-detail-modal">
+            <button class="modal-close" id="post-modal-close">&times;</button>
+            <div class="post-detail">
+                <h2 class="post-detail-title" id="detail-title"></h2>
+                <div class="post-detail-meta" id="detail-meta"></div>
+                <div class="post-detail-body" id="detail-body"></div>
+            </div>
+            <div class="post-detail-actions">
+                <button class="btn-danger btn-small" id="btn-delete-post">🗑️ 삭제</button>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h4 class="comments-title">💬 댓글</h4>
+                <div class="comments-list" id="comments-list"></div>
+                <div class="comment-form">
+                    <input type="text" id="comment-author" placeholder="이름" maxlength="20">
+                    <input type="text" id="comment-text" placeholder="댓글을 입력하세요" maxlength="200">
+                    <button class="btn-primary btn-small" id="btn-submit-comment">등록</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== TOAST ====== -->
+    <div class="toast hidden" id="toast">
+        <span class="toast-icon" id="toast-icon">✅</span>
+        <span class="toast-message" id="toast-message"></span>
+    </div>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="main-footer">
+        <p>© 2026 우리 반 홈페이지 · Made with ❤️</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
